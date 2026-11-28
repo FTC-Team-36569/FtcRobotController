@@ -43,11 +43,18 @@ public class Shooter {
 
     }
 
+    public CommandBuilder shoot4 (){
+        return sequential(
+                instant(() -> windmill.setPower(-0.6)),
+                waitMs(4000),
+                instant(() -> windmill.setPower(0.0))
+        );
+    }
 
     public CommandBuilder shoot(){
         return sequential(
                 waitMs(250),
-                instant(() -> windmill.setPower(-1.0)),
+                instant(() -> windmill.setPower(-0.6)),
                 waitMs(500),
                 instant(() -> windmill.setPower(0.0))
         );

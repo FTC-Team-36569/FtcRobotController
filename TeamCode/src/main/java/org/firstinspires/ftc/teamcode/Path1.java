@@ -18,8 +18,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.pedro.BaseLinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Path1", group = "Autonomous")
-public class Path1 extends BaseLinearOpMode {
+
+public abstract class Path1 extends BaseLinearOpMode {
 
 
 
@@ -47,14 +47,8 @@ public class Path1 extends BaseLinearOpMode {
                 //this is what we do once we start
                 waitMs(1000),
                 //this is the shooting
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                //this is the pedro part
+                shooter.shoot4(),
+//                this is the pedro part
                 follow(follower, path1()),
                 follow(follower, path2()),
                 race(

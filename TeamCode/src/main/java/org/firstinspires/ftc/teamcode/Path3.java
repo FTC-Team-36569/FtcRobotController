@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.pedro.BaseLinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Path3", group = "Autonomous")
-public class Path3 extends BaseLinearOpMode {
+public abstract class Path3 extends BaseLinearOpMode {
 
 
 
@@ -47,13 +47,8 @@ public class Path3 extends BaseLinearOpMode {
                 //this is what we do once we start
                 waitMs(1000),
                 //this is the shooting
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
+                shooter.shoot4(),
+
                 //this is the pedro part
                 follow(follower, path1()),
                 follow(follower, path2()),
@@ -65,19 +60,11 @@ public class Path3 extends BaseLinearOpMode {
                 follow(follower, path4()),
                 follow(follower, path5()),
                 follow(follower, path6()),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
+                shot4IfTag(),
                 follow(follower, path7()),
                 follow(follower, path8())
         );
     }
-
-
 
 
     //these are all of the actual paths

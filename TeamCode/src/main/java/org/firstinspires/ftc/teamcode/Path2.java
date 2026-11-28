@@ -12,6 +12,7 @@ import com.pedropathing.ivy.Scheduler;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -25,7 +26,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.OpModeStorage;
 
 @Autonomous(name = "Path2", group = "Autonomous")
-public class Path2 extends BaseLinearOpMode {
+public abstract class Path2 extends BaseLinearOpMode {
 
     //this set the points
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -42,15 +43,10 @@ public class Path2 extends BaseLinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 //this is what we do once we start
-                waitMs(10000),
+                waitForTag(6500),
+                waitIfTag(1000),
+                shot4IfTag(),
                 //this is the shooting
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
-                shooter.shoot(),
                 //this is the pedro part
                 follow(follower, path1()),
                 follow(follower, path2())
