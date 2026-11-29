@@ -69,7 +69,7 @@ public class Shooter {
         return shooter.getVelocity();
     }
     public boolean isAtSpeed() {
-        if (targetSpeed > (getSpeed()-20) && targetSpeed < (getSpeed()+20)){
+        if (targetSpeed > (getSpeed()-40) && targetSpeed < (getSpeed()+40)){
             return true;
         } else {
             return  false;

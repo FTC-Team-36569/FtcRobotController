@@ -25,7 +25,7 @@ import org.firstinspires.ftc.teamcode.pedro.BaseLinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.OpModeStorage;
 
-@Autonomous(name = "Path2", group = "Autonomous")
+
 public abstract class Path2 extends BaseLinearOpMode {
 
     //this set the points

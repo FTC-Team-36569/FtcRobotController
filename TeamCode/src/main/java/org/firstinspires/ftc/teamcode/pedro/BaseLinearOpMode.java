@@ -106,6 +106,8 @@ public abstract class BaseLinearOpMode extends LinearOpMode {
         return race(waitMs(ms), waitUntil(this::tagVisible));
     }
 
+    //needs to add a waitForSpeed so we have a smart shoot on auto
+
     protected Command shot4IfTag(){
         return conditional(this::tagVisible,shooter.shoot4(),instant(()->{}));
     }

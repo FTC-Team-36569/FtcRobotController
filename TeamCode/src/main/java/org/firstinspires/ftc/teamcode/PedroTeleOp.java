@@ -40,7 +40,7 @@ public abstract class PedroTeleOp extends OpMode {
     // Fastest the robot is allowed to turn while aiming (0 to 1)
     public static double MAX_AIM_TURN = 0.4;
     // How many degrees off is still "lined up" and OK to shoot
-    public static double AIM_TOLERANCE = 3.0;
+    public static double AIM_TOLERANCE = 2.0;
     // If shots always miss to one side, change this (degrees). Try 1 or -1 first.
 
     public double getAimOffset() {
@@ -101,10 +101,10 @@ public abstract class PedroTeleOp extends OpMode {
                 double aimError = target.ftcPose.bearing + getAimOffset();
                 double distance = target.ftcPose.range;
                 turn = Range.clip(aimError * TURN_GAIN, -MAX_AIM_TURN, MAX_AIM_TURN);
-                if (turn < 0 && turn > -0.1) {
+                if (turn < 0 && turn > -0.1 && !linedUp) {
                     turn = -0.1;
                 }
-                if (turn < 0.1 && turn > 0) {
+                if (turn < 0.1 && turn > 0 && !linedUp) {
                     turn = 0.1;
                 }
                 shooter.setSpeed(Shooter.speedForDistance(distance));
