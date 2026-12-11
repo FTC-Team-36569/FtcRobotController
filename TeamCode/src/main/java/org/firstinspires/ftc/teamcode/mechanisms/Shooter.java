@@ -20,6 +20,9 @@ public class Shooter {
     public Shooter(HardwareMap hardwareMap) {
         windmill = hardwareMap.get(CRServo.class, "windmill");
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooter.setVelocityPIDFCoefficients(20.0,0.0,0.0,32767.0/2400);
     }
 
     public static double speedForDistance(double range) {
