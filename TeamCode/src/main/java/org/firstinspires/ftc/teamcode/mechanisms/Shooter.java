@@ -24,17 +24,17 @@ public class Shooter {
 
     public static double speedForDistance(double range) {
         if (range > 70) {
-            return 1315;
+            return 1275;
         } else if (range > 60) {
-            return 1250;
+            return 1200;
 
         }
-        return 1225;
+        return 1200;
     }
 
     public void spinUp(){
-        shooter.setVelocity(1250);
-        targetSpeed = 1250;
+        shooter.setVelocity(1200);
+        targetSpeed = 1200;
     }
 
     public void stop(){
