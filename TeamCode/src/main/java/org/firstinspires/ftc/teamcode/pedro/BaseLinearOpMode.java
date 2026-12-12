@@ -15,6 +15,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.mechanisms.AprilTagWebcam;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
@@ -27,6 +28,9 @@ public abstract class BaseLinearOpMode extends LinearOpMode {
     private CRServo intakeServoRight = null;
     private DcMotor intake = null;
     private AprilTagWebcam webcam;
+
+    private Servo rightFlower = null;
+    private Servo leftFlower = null;
 
 
     protected Follower follower;
@@ -43,7 +47,8 @@ public abstract class BaseLinearOpMode extends LinearOpMode {
         intake = hardwareMap.get(DcMotor.class, "intake_motor");
         intakeServoLeft = hardwareMap.get(CRServo.class, "intakeLeft");
         intakeServoRight = hardwareMap.get(CRServo.class, "intakeRight");
-
+        rightFlower = hardwareMap.get(Servo.class, "rightFlower");
+        leftFlower = hardwareMap.get(Servo.class, "leftFlower");
 
         waitForStart();
         shooter.spinUp();
@@ -117,5 +122,4 @@ public abstract class BaseLinearOpMode extends LinearOpMode {
     protected abstract Pose startPose();
 
     protected abstract Command autoRoutine();
-
 }

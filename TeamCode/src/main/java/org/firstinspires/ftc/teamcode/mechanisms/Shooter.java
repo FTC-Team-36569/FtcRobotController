@@ -15,11 +15,13 @@ public class Shooter {
     public static final double MIN_SHOOT_DISTANCE = 45;
     private CRServo windmill = null;
     private DcMotorEx shooter = null;
-
     private double targetSpeed = 0;
     public Shooter(HardwareMap hardwareMap) {
         windmill = hardwareMap.get(CRServo.class, "windmill");
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooter.setVelocityPIDFCoefficients(25.0, 0.0, 0.0, 32767.0 / 2400.0); // F ≈ 13.1
     }
 
     public static double speedForDistance(double range) {
@@ -33,8 +35,8 @@ public class Shooter {
     }
 
     public void spinUp(){
-        shooter.setVelocity(1200);
-        targetSpeed = 1200;
+        shooter.setVelocity(1250);
+        targetSpeed = 1250;
     }
 
     public void stop(){

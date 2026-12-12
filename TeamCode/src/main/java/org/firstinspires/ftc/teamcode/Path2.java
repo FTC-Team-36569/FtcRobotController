@@ -54,7 +54,6 @@ public abstract class Path2 extends BaseLinearOpMode {
     }
 
 
-
     //these are all of the actual paths
     public Path path1() {
         return Paths.line(start, path1).linear(start, path1);

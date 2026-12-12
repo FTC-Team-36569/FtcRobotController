@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.mechanisms.AprilTagWebcam;
@@ -32,6 +33,8 @@ public abstract class PedroTeleOp extends OpMode {
     private Shooter shooter;
 
     private AprilTagWebcam webcam;
+    private Servo rightFlower = null;
+    private Servo leftFlower = null;
 
     // ----- Smart shot aiming numbers (tune these) -----
 // How hard to turn for each degree we are off target.
@@ -62,6 +65,8 @@ public abstract class PedroTeleOp extends OpMode {
         intake = hardwareMap.get(DcMotor.class, "intake_motor");
         intakeServoLeft = hardwareMap.get(CRServo.class, "intakeLeft");
         intakeServoRight = hardwareMap.get(CRServo.class, "intakeRight");
+        rightFlower = hardwareMap.get(Servo.class, "rightFlower");
+        leftFlower = hardwareMap.get(Servo.class, "leftFlower");
     }
 
     @Override
@@ -136,6 +141,8 @@ public abstract class PedroTeleOp extends OpMode {
         intakeServoLeft.setPower(1.0);
         intakeServoRight.setPower(-1.0);
 
+
+
         follower.manual(powers);
         follower.update();
         Pose robotPose = follower.pose();
@@ -161,4 +168,5 @@ public abstract class PedroTeleOp extends OpMode {
     public void stop() {
         shooter.stop();
     }
+
 }
