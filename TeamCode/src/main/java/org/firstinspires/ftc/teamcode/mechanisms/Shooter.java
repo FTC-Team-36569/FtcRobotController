@@ -15,6 +15,7 @@ public class Shooter {
     public static final double MIN_SHOOT_DISTANCE = 45;
     private CRServo windmill = null;
     private DcMotorEx shooter = null;
+
     private double targetSpeed = 0;
     public Shooter(HardwareMap hardwareMap) {
         windmill = hardwareMap.get(CRServo.class, "windmill");
