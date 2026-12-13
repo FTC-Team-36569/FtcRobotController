@@ -1,29 +1,18 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
 
-import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
-
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.FlowerArm;
 import org.firstinspires.ftc.teamcode.pedro.BaseLinearOpMode;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.pedro.OpModeStorage;
 
 
 public abstract class Path2 extends BaseLinearOpMode {
@@ -40,8 +29,16 @@ public abstract class Path2 extends BaseLinearOpMode {
         return start;
     }
 
+    private FlowerArm flowerArm;
+
+    @Override
     public Command autoRoutine() {
+        if (flowerArm == null) {
+            flowerArm = new FlowerArm(hardwareMap);
+        }
+
         return sequential(
+                instant(() -> flowerArm.up()),
                 //this is what we do once we start
                 waitForTag(6500),
                 waitIfTag(1000),
@@ -62,5 +59,4 @@ public abstract class Path2 extends BaseLinearOpMode {
     public Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
-
 }

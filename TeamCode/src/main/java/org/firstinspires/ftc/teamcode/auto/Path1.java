@@ -1,4 +1,5 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
+
 
 import com.pedropathing.api.Paths;
 
@@ -12,13 +13,12 @@ import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-
+import org.firstinspires.ftc.teamcode.mechanisms.FlowerArm;
 import org.firstinspires.ftc.teamcode.pedro.BaseLinearOpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
-public abstract class Path5 extends BaseLinearOpMode {
+public abstract class Path1 extends BaseLinearOpMode {
 
 
 
@@ -39,10 +39,20 @@ public abstract class Path5 extends BaseLinearOpMode {
     @Override
     protected Pose startPose() {
         return start;
+
     }
 
+
+    private FlowerArm flowerArm;
+
+    @Override
     public Command autoRoutine() {
+        if (flowerArm == null) {
+            flowerArm = new FlowerArm(hardwareMap);
+        }
+
         return sequential(
+                instant(() -> flowerArm.up()),
                 //this is what we do once we start
                 waitMs(1000),
                 //this is the shooting
@@ -69,6 +79,7 @@ public abstract class Path5 extends BaseLinearOpMode {
     public Path path1() {
         return Paths.line(start, path1)
                 .linear(start, path1);
+
     }
 
     public Path path2() {

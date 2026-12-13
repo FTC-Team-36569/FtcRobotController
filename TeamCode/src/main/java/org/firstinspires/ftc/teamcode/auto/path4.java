@@ -1,7 +1,6 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.auto;
 
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.race;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -10,10 +9,9 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.mechanisms.FlowerArm;
 import org.firstinspires.ftc.teamcode.pedro.BaseLinearOpMode;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public abstract class path4 extends BaseLinearOpMode {
 
@@ -24,13 +22,22 @@ public abstract class path4 extends BaseLinearOpMode {
 
     private final Pose start = poseFactory.of(10.7757, 133.6652, 90);
     private final Pose path1 = poseFactory.of(10.9024, 120.3679, 0);
+
     @Override
     protected Pose startPose() {
         return start;
     }
 
+    private FlowerArm flowerArm;
+
+    @Override
     public Command autoRoutine() {
+        if (flowerArm == null) {
+            flowerArm = new FlowerArm(hardwareMap);
+        }
+
         return sequential(
+                instant(() -> flowerArm.up()),
                 follow(follower, path1())
         );
     }

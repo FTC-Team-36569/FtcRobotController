@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teleOp;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name = "Pedro TeleOp Blue")
-public class PedroTeleOpBlue extends PedroTeleOp{
+public class PedroTeleOpBlue extends PedroTeleOp {
 
 
     @Override

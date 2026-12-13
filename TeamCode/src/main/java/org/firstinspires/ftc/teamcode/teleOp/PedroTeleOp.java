@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teleOp;
 
 
 import com.pedropathing.drivetrain.DrivePowers;
@@ -6,13 +6,13 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.mechanisms.AprilTagWebcam;
+import org.firstinspires.ftc.teamcode.mechanisms.FlowerArm;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.OpModeStorage;
@@ -35,6 +35,8 @@ public abstract class PedroTeleOp extends OpMode {
     private AprilTagWebcam webcam;
     private Servo rightFlower = null;
     private Servo leftFlower = null;
+    FlowerArm flowerArm = null;
+
 
     // ----- Smart shot aiming numbers (tune these) -----
 // How hard to turn for each degree we are off target.
@@ -65,15 +67,17 @@ public abstract class PedroTeleOp extends OpMode {
         intake = hardwareMap.get(DcMotor.class, "intake_motor");
         intakeServoLeft = hardwareMap.get(CRServo.class, "intakeLeft");
         intakeServoRight = hardwareMap.get(CRServo.class, "intakeRight");
-        rightFlower = hardwareMap.get(Servo.class, "rightFlower");
-        leftFlower = hardwareMap.get(Servo.class, "leftFlower");
+        flowerArm.up();
     }
 
     @Override
     public void loop() {
         //this loop is what happens when we start
 
+
         double turn = -gamepad1.right_stick_x;
+
+        flowerArm = new FlowerArm(hardwareMap);
 
         boolean smartShoot = gamepad1.left_trigger > 0.5;
         boolean standardShoot = gamepad1.right_trigger > 0.5;
@@ -140,6 +144,14 @@ public abstract class PedroTeleOp extends OpMode {
         // This sets the power to the intakes
         intakeServoLeft.setPower(1.0);
         intakeServoRight.setPower(-1.0);
+
+        if (gamepad1.dpad_down){
+            flowerArm.unload();
+        }
+
+        if (gamepad1.dpad_up) {
+            flowerArm.up();
+        }
 
 
 
